@@ -38,7 +38,7 @@ from .const import (
     EVENT_MATCH_SECONDS,
     EVENT_RECENT_DAYS,
 )
-from .mapdata import Grid, build_layers, decode_room_names
+from .mapdata import Grid, build_layers, decode_room_names, position_attribute
 from .maprender import render_svg
 from .settings import MapCleanSetting, Setting, apply_write
 from .zones import Zone
@@ -71,6 +71,9 @@ class EzvizVacuumCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self.map_error: str | None = None
         # The grid the map image was drawn from, for click-to-clean cards.
         self.map_grid: Grid | None = None
+        # Where the map image shows the robot and its dock, in grid coordinates.
+        self.vacuum_position: dict[str, float] | None = None
+        self.charger_position: dict[str, float] | None = None
         # The last zone/spot clean sent, to copy into saved zones.
         self.last_zones: list[Zone] = []
         self._map_cache: dict[str, tuple[int | None, dict[str, Any]]] = {}
@@ -455,6 +458,10 @@ class EzvizVacuumCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         )
         if layers.grid is not None:
             self.map_grid = layers.grid
+            self.vacuum_position = position_attribute(layers.robot, layers.robot_degree)
+            self.charger_position = position_attribute(
+                layers.charger, layers.charger_degree
+            )
         if image is not None and image != self.map_image:
             self.map_image = image
             self.map_image_updated = dt_util.utcnow()

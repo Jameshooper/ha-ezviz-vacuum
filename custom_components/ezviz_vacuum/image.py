@@ -65,7 +65,7 @@ class EzvizVacuumMapImage(RobotEntity, ImageEntity):
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
-        """Expose the map layer versions and the last read error."""
+        """Expose the map layers, the robot and dock positions and the last error."""
         data = self.coordinator.data
         device, task = data.get("device"), data.get("task")
         map_id = robot.active_map_id(device, task)
@@ -77,6 +77,8 @@ class EzvizVacuumMapImage(RobotEntity, ImageEntity):
             "virtual_walls": len(robot.virtual_walls(device, map_id)),
             "error": self.coordinator.map_error,
             "calibration_points": calibration_points(self.coordinator.map_grid),
+            "vacuum_position": self.coordinator.vacuum_position,
+            "charger": self.coordinator.charger_position,
             "last_zones": [list(zone) for zone in self.coordinator.last_zones],
         }
 

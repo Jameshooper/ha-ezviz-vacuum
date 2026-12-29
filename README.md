@@ -261,6 +261,18 @@ Each map layer (floor plan, rooms, path) is downloaded only when the robot
 reports that it changed. The map follows the robot every 10 seconds while it
 cleans. Area outside the rooms, often laser reflections, is drawn faintly.
 
+The image's `vacuum_position` and `charger` attributes hold where the map shows
+the robot and the dock, for templates, automations and floor plans. `x` and `y`
+are map grid cells (about 5 cm each), the same ones zone cleaning uses, and `a`
+is the heading in degrees, counterclockwise from the right of the map:
+
+```yaml
+vacuum_position:
+  x: 1264
+  y: 1014
+  a: 90
+```
+
 <p align="center">
   <img src="https://raw.githubusercontent.com/stefanelul2000/ha-ezviz-vacuum/main/docs/robot-card.png" alt="The map image entity with rooms, the dock and room buttons" width="420">
 </p>

@@ -88,6 +88,20 @@ class OutlineTests(unittest.TestCase):
         self.assertEqual(layers.robot, (5.0, 6.0))
         self.assertEqual(layers.robot_degree, -174.0)
 
+    def test_position_attribute(self) -> None:
+        self.assertEqual(
+            mapdata.position_attribute((1264.0, 1014.0), 90.0),
+            {"x": 1264.0, "y": 1014.0, "a": 90.0},
+        )
+        # A heading of 0 is a real heading; a missing one is left out.
+        self.assertEqual(
+            mapdata.position_attribute((5.0, 6.0), 0.0), {"x": 5.0, "y": 6.0, "a": 0.0}
+        )
+        self.assertEqual(
+            mapdata.position_attribute((5.0, 6.0), None), {"x": 5.0, "y": 6.0}
+        )
+        self.assertIsNone(mapdata.position_attribute(None, 90.0))
+
 
 class PathScaleTests(unittest.TestCase):
     """The path is scaled only when it uses the finer coordinates."""

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- The map image has `vacuum_position` and `charger` attributes with the
+  position and heading of the robot and the dock, so templates, automations
+  and floor plans no longer have to read them out of the SVG.
+
 ## 1.3.0b1 (beta)
 
 Changes since 1.2.1: multi-floor maps, map overlays and the RE5 Plus, by

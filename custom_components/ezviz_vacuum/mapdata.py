@@ -59,6 +59,22 @@ class MapLayers:
     robot_degree: float | None = None
 
 
+def position_attribute(
+    point: tuple[float, float] | None, degree: float | None
+) -> dict[str, float] | None:
+    """Return a position as ``{"x", "y", "a"}`` in map grid coordinates.
+
+    ``a`` is the heading in degrees, counterclockwise from the right of the
+    map image; it is left out when the robot does not report one.
+    """
+    if point is None:
+        return None
+    result = {"x": point[0], "y": point[1]}
+    if degree is not None:
+        result["a"] = degree
+    return result
+
+
 def unzip_text(value: str | None) -> str | None:
     """Decode a base64 + gzip field; return ``None`` when it is not one."""
     if not value:
