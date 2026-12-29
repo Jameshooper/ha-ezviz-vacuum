@@ -2,9 +2,9 @@
 
 ## Unreleased
 
-- The map image has `vacuum_position` and `charger` attributes with the
-  position and heading of the robot and the dock, so templates, automations
-  and floor plans no longer have to read them out of the SVG.
+- The map image has `vacuum_position` (position and heading of the robot) and
+  `charger` (position of the dock) attributes, so templates, automations and
+  floor plans no longer have to read them out of the SVG.
 
 ## 1.3.0b1 (beta)
 

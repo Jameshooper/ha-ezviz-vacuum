@@ -459,9 +459,8 @@ class EzvizVacuumCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         if layers.grid is not None:
             self.map_grid = layers.grid
             self.vacuum_position = position_attribute(layers.robot, layers.robot_degree)
-            self.charger_position = position_attribute(
-                layers.charger, layers.charger_degree
-            )
+            # No heading: an RE4C reports 0 here while it docks facing 90.
+            self.charger_position = position_attribute(layers.charger, None)
         if image is not None and image != self.map_image:
             self.map_image = image
             self.map_image_updated = dt_util.utcnow()

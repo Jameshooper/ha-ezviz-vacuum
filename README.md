@@ -263,8 +263,8 @@ cleans. Area outside the rooms, often laser reflections, is drawn faintly.
 
 The image's `vacuum_position` and `charger` attributes hold where the map shows
 the robot and the dock, for templates, automations and floor plans. `x` and `y`
-are map grid cells (about 5 cm each), the same ones zone cleaning uses, and `a`
-is the heading in degrees, counterclockwise from the right of the map:
+are map grid cells (about 5 cm each), the same ones zone cleaning uses. For the
+robot, `a` is the heading in degrees, counterclockwise from the right of the map:
 
 ```yaml
 vacuum_position:
